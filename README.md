@@ -11,6 +11,22 @@ browser. It shows 32-bit and 64-bit runs of the bounded-read example with a
 16-byte buffer and input lengths of 14, 15, and 16 bytes, including address ranges
 for each trial. It is a small sample of the output.
 
+## Report preview: input lengths 14–16
+
+This example uses a 16-byte buffer with `--arch both --opts O0 --trial-lengths 14 16 1`.
+The function shown below copies a fixed 30-character string and does not read
+stdin, so the generated 14–16-byte inputs are not consumed. The report shows
+"Not a full match" for these trials.
+
+**Function used in this run**
+
+![C source showing vulnerable_function, its 16-byte buffer, and the fixed string copied by strcpy](docs/images/vulnerable-function.png)
+
+**Full HTML report** — includes both architectures and all six input-length trials.
+Click the image to view it at full size.
+
+[![Full StackSeeker report showing start and end addresses for input lengths 14, 15, and 16 on 32-bit and 64-bit builds](docs/images/report-input-lengths-14-16.png)](docs/images/report-input-lengths-14-16.png)
+
 ## Setup and run
 
 Inside Ubuntu/WSL:
