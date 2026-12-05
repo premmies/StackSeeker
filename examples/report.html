@@ -1,0 +1,451 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackSeeker results</title><style>
+body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:0 20px;color:#182536}
+table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #ccd5df;text-align:left}
+article{border:1px solid #ccd5df;border-radius:8px;padding:16px;margin:16px 0}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.stack .slot{flex:1;min-width:210px}
+.slot{padding:16px;border-radius:4px}.slot strong,.slot small{display:block}
+.slot small{margin-top:6px}.slot code{white-space:nowrap}
+.buffer{background:#b8e4fa}.gap{background:#e3e7ec}.ret{background:#ffcfac}
+.input{background:#d7f0d9}.trial{border:1px solid #ccd5df;border-radius:6px;padding:16px;margin:16px 0}
+h4{font-size:1.15rem}h5{font-size:1rem;margin:0}summary{cursor:pointer}details{margin:16px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>StackSeeker</h1>
+<p>Measured x86 stack layouts, with each configuration labeled 32-bit or 64-bit.
+Regions run from lower to higher addresses. Each slot shows its start and inclusive end address.
+Diagrams are schematic, not to scale. Other space can include padding, saved
+registers and local variables. This report does not establish an overflow vulnerability.</p>
+<table><tr><th>architecture</th><th>buffer_size</th><th>optimization</th><th>status</th><th>buffer_bytes</th><th>offset</th><th>gap_bytes</th></tr><tr><td>i386</td><td>16</td><td>O0</td><td>ok</td><td>16</td><td>28</td><td>12</td></tr><tr><td>x86_64</td><td>16</td><td>O0</td><td>ok</td><td>16</td><td>24</td><td>8</td></tr></table><article><h3>32-bit / 16 bytes / O0</h3><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49f</code></small></div><div class="slot gap"><strong>Other space: 12 bytes</strong><small>Start <code>0xffffd4a0</code></small><small>End <code>0xffffd4ab</code></small></div><div class="slot ret"><strong>Return address: 4 bytes</strong><small>Start <code>0xffffd4ac</code></small><small>End <code>0xffffd4af</code></small></div></div><p>Buffer 0xffffd490 → return slot 0xffffd4ac; offset 28 bytes.</p><section class="input-trials"><h4>Input length trials</h4><p>Each card uses the addresses measured in that trial. The calculated input span starts at the array and covers the generated input length; it excludes any fixed stdin prefix and terminator. The bytes actually copied may differ. End addresses are inclusive.</p><p>Largest tested full match: <strong>15 bytes</strong></p><div class="trial"><h5>Input length: 14 bytes</h5><p>Result: <strong>Full match</strong></p><div class="slot input"><strong>Input span (calculated): 14 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49d</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49f</code></small></div><div class="slot gap"><strong>Other space: 12 bytes</strong><small>Start <code>0xffffd4a0</code></small><small>End <code>0xffffd4ab</code></small></div><div class="slot ret"><strong>Return address: 4 bytes</strong><small>Start <code>0xffffd4ac</code></small><small>End <code>0xffffd4af</code></small></div></div></div><div class="trial"><h5>Input length: 15 bytes</h5><p>Result: <strong>Full match</strong></p><div class="slot input"><strong>Input span (calculated): 15 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49e</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49f</code></small></div><div class="slot gap"><strong>Other space: 12 bytes</strong><small>Start <code>0xffffd4a0</code></small><small>End <code>0xffffd4ab</code></small></div><div class="slot ret"><strong>Return address: 4 bytes</strong><small>Start <code>0xffffd4ac</code></small><small>End <code>0xffffd4af</code></small></div></div></div><div class="trial"><h5>Input length: 16 bytes</h5><p>Result: <strong>Not a full match</strong></p><div class="slot input"><strong>Input span (calculated): 16 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49f</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0xffffd490</code></small><small>End <code>0xffffd49f</code></small></div><div class="slot gap"><strong>Other space: 12 bytes</strong><small>Start <code>0xffffd4a0</code></small><small>End <code>0xffffd4ab</code></small></div><div class="slot ret"><strong>Return address: 4 bytes</strong><small>Start <code>0xffffd4ac</code></small><small>End <code>0xffffd4af</code></small></div></div></div><details><summary>Raw input length trial data</summary><pre>{
+  &quot;trials&quot;: [
+    {
+      &quot;input_length&quot;: 14,
+      &quot;input_bytes&quot;: 14,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;i386&quot;,
+        &quot;bits&quot;: 32,
+        &quot;return_address_bytes&quot;: 4,
+        &quot;frame_register&quot;: &quot;ebp&quot;,
+        &quot;buffer_address&quot;: 4294956176,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 4294956204,
+        &quot;offset&quot;: 28,
+        &quot;gap_bytes&quot;: 12,
+        &quot;frame_pointer&quot;: 4294956200,
+        &quot;saved_return&quot;: 134517210,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 134517158,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 cc&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_after_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            14
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            14
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: true
+        }
+      },
+      &quot;status&quot;: &quot;full_match&quot;,
+      &quot;return_changed&quot;: false
+    },
+    {
+      &quot;input_length&quot;: 15,
+      &quot;input_bytes&quot;: 15,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;i386&quot;,
+        &quot;bits&quot;: 32,
+        &quot;return_address_bytes&quot;: 4,
+        &quot;frame_register&quot;: &quot;ebp&quot;,
+        &quot;buffer_address&quot;: 4294956176,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 4294956204,
+        &quot;offset&quot;: 28,
+        &quot;gap_bytes&quot;: 12,
+        &quot;frame_pointer&quot;: 4294956200,
+        &quot;saved_return&quot;: 134517210,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 134517158,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_after_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            15
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            15
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: true
+        }
+      },
+      &quot;status&quot;: &quot;full_match&quot;,
+      &quot;return_changed&quot;: false
+    },
+    {
+      &quot;input_length&quot;: 16,
+      &quot;input_bytes&quot;: 16,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;i386&quot;,
+        &quot;bits&quot;: 32,
+        &quot;return_address_bytes&quot;: 4,
+        &quot;frame_register&quot;: &quot;ebp&quot;,
+        &quot;buffer_address&quot;: 4294956176,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 4294956204,
+        &quot;offset&quot;: 28,
+        &quot;gap_bytes&quot;: 12,
+        &quot;frame_pointer&quot;: 4294956200,
+        &quot;saved_return&quot;: 134517210,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 134517158,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_after_hex&quot;: &quot;da 91 04 08&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            15
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            15
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: false
+        }
+      },
+      &quot;status&quot;: &quot;not_full_match&quot;,
+      &quot;return_changed&quot;: false
+    }
+  ],
+  &quot;largest_tested_full_match&quot;: 15,
+  &quot;note&quot;: &quot;Full match means the repeated A bytes appear at the array start; it does not establish application acceptance or safety. Length excludes prefix. Zero length is a vacuous match. Only listed lengths were tested.&quot;
+}</pre></details></section><details><summary>Input behavior verification</summary><pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;snapshot_bytes&quot;: 32,
+  &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+  &quot;buffer_after_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+  &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+  &quot;region_after_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 00 00 00 00 00 00 00 00 b8 d4 ff ff da 91 04 08&quot;,
+  &quot;changed_offsets&quot;: [],
+  &quot;changed_outside_array&quot;: [],
+  &quot;return_before_hex&quot;: &quot;da 91 04 08&quot;,
+  &quot;return_after_hex&quot;: &quot;da 91 04 08&quot;,
+  &quot;return_changed&quot;: false,
+  &quot;changed_to_zero_offsets&quot;: [],
+  &quot;zero_offsets_in_array&quot;: [
+    0
+  ],
+  &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;
+}</pre></details></article><article><h3>64-bit / 16 bytes / O0</h3><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32f</code></small></div><div class="slot gap"><strong>Other space: 8 bytes</strong><small>Start <code>0x00007fffffffe330</code></small><small>End <code>0x00007fffffffe337</code></small></div><div class="slot ret"><strong>Return address: 8 bytes</strong><small>Start <code>0x00007fffffffe338</code></small><small>End <code>0x00007fffffffe33f</code></small></div></div><p>Buffer 0x00007fffffffe320 → return slot 0x00007fffffffe338; offset 24 bytes.</p><section class="input-trials"><h4>Input length trials</h4><p>Each card uses the addresses measured in that trial. The calculated input span starts at the array and covers the generated input length; it excludes any fixed stdin prefix and terminator. The bytes actually copied may differ. End addresses are inclusive.</p><p>Largest tested full match: <strong>15 bytes</strong></p><div class="trial"><h5>Input length: 14 bytes</h5><p>Result: <strong>Full match</strong></p><div class="slot input"><strong>Input span (calculated): 14 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32d</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32f</code></small></div><div class="slot gap"><strong>Other space: 8 bytes</strong><small>Start <code>0x00007fffffffe330</code></small><small>End <code>0x00007fffffffe337</code></small></div><div class="slot ret"><strong>Return address: 8 bytes</strong><small>Start <code>0x00007fffffffe338</code></small><small>End <code>0x00007fffffffe33f</code></small></div></div></div><div class="trial"><h5>Input length: 15 bytes</h5><p>Result: <strong>Full match</strong></p><div class="slot input"><strong>Input span (calculated): 15 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32e</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32f</code></small></div><div class="slot gap"><strong>Other space: 8 bytes</strong><small>Start <code>0x00007fffffffe330</code></small><small>End <code>0x00007fffffffe337</code></small></div><div class="slot ret"><strong>Return address: 8 bytes</strong><small>Start <code>0x00007fffffffe338</code></small><small>End <code>0x00007fffffffe33f</code></small></div></div></div><div class="trial"><h5>Input length: 16 bytes</h5><p>Result: <strong>Not a full match</strong></p><div class="slot input"><strong>Input span (calculated): 16 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32f</code></small></div><div class="stack"><div class="slot buffer"><strong>Array: 16 bytes</strong><small>Start <code>0x00007fffffffe320</code></small><small>End <code>0x00007fffffffe32f</code></small></div><div class="slot gap"><strong>Other space: 8 bytes</strong><small>Start <code>0x00007fffffffe330</code></small><small>End <code>0x00007fffffffe337</code></small></div><div class="slot ret"><strong>Return address: 8 bytes</strong><small>Start <code>0x00007fffffffe338</code></small><small>End <code>0x00007fffffffe33f</code></small></div></div></div><details><summary>Raw input length trial data</summary><pre>{
+  &quot;trials&quot;: [
+    {
+      &quot;input_length&quot;: 14,
+      &quot;input_bytes&quot;: 14,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;x86_64&quot;,
+        &quot;bits&quot;: 64,
+        &quot;return_address_bytes&quot;: 8,
+        &quot;frame_register&quot;: &quot;rbp&quot;,
+        &quot;buffer_address&quot;: 140737488347936,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 140737488347960,
+        &quot;offset&quot;: 24,
+        &quot;gap_bytes&quot;: 8,
+        &quot;frame_pointer&quot;: 140737488347952,
+        &quot;saved_return&quot;: 4198864,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 4198812,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 cc&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_after_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            14
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            14
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: true
+        }
+      },
+      &quot;status&quot;: &quot;full_match&quot;,
+      &quot;return_changed&quot;: false
+    },
+    {
+      &quot;input_length&quot;: 15,
+      &quot;input_bytes&quot;: 15,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;x86_64&quot;,
+        &quot;bits&quot;: 64,
+        &quot;return_address_bytes&quot;: 8,
+        &quot;frame_register&quot;: &quot;rbp&quot;,
+        &quot;buffer_address&quot;: 140737488347936,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 140737488347960,
+        &quot;offset&quot;: 24,
+        &quot;gap_bytes&quot;: 8,
+        &quot;frame_pointer&quot;: 140737488347952,
+        &quot;saved_return&quot;: 4198864,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 4198812,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_after_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            15
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            15
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: true
+        }
+      },
+      &quot;status&quot;: &quot;full_match&quot;,
+      &quot;return_changed&quot;: false
+    },
+    {
+      &quot;input_length&quot;: 16,
+      &quot;input_bytes&quot;: 16,
+      &quot;measurement&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;architecture&quot;: &quot;x86_64&quot;,
+        &quot;bits&quot;: 64,
+        &quot;return_address_bytes&quot;: 8,
+        &quot;frame_register&quot;: &quot;rbp&quot;,
+        &quot;buffer_address&quot;: 140737488347936,
+        &quot;buffer_bytes&quot;: 16,
+        &quot;return_slot&quot;: 140737488347960,
+        &quot;offset&quot;: 24,
+        &quot;gap_bytes&quot;: 8,
+        &quot;frame_pointer&quot;: 140737488347952,
+        &quot;saved_return&quot;: 4198864,
+        &quot;frame_check&quot;: &quot;standard prologue and straight-line prefix checked; caller return validated&quot;,
+        &quot;pc&quot;: 4198812,
+        &quot;source_line&quot;: 14,
+        &quot;verification&quot;: {
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;snapshot_bytes&quot;: 32,
+          &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+          &quot;buffer_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00&quot;,
+          &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;region_after_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 00 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+          &quot;changed_offsets&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          &quot;changed_outside_array&quot;: [],
+          &quot;return_before_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_after_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+          &quot;return_changed&quot;: false,
+          &quot;changed_to_zero_offsets&quot;: [
+            15
+          ],
+          &quot;zero_offsets_in_array&quot;: [
+            15
+          ],
+          &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;,
+          &quot;input_file_prefix_hex&quot;: &quot;41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41&quot;,
+          &quot;input_prefix_matches_array&quot;: false
+        }
+      },
+      &quot;status&quot;: &quot;not_full_match&quot;,
+      &quot;return_changed&quot;: false
+    }
+  ],
+  &quot;largest_tested_full_match&quot;: 15,
+  &quot;note&quot;: &quot;Full match means the repeated A bytes appear at the array start; it does not establish application acceptance or safety. Length excludes prefix. Zero length is a vacuous match. Only listed lengths were tested.&quot;
+}</pre></details></section><details><summary>Input behavior verification</summary><pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;snapshot_bytes&quot;: 32,
+  &quot;buffer_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+  &quot;buffer_after_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc&quot;,
+  &quot;region_before_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+  &quot;region_after_hex&quot;: &quot;00 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 40 e3 ff ff ff 7f 00 00 d0 11 40 00 00 00 00 00&quot;,
+  &quot;changed_offsets&quot;: [],
+  &quot;changed_outside_array&quot;: [],
+  &quot;return_before_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+  &quot;return_after_hex&quot;: &quot;d0 11 40 00 00 00 00 00&quot;,
+  &quot;return_changed&quot;: false,
+  &quot;changed_to_zero_offsets&quot;: [],
+  &quot;zero_offsets_in_array&quot;: [
+    0
+  ],
+  &quot;note&quot;: &quot;Snapshots show changes, not all writes or their cause. Unchanged bytes may have been written. Zero bytes do not prove a terminator, and differences do not identify a decoder.&quot;
+}</pre></details></article><h2>Build environment</h2><pre>{
+  &quot;compiler&quot;: &quot;gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0&quot;,
+  &quot;source&quot;: &quot;examples/verify_input.c&quot;,
+  &quot;function&quot;: &quot;inspect_input&quot;,
+  &quot;buffer&quot;: &quot;buffer&quot;,
+  &quot;breakpoint&quot;: &quot;*input_before&quot;,
+  &quot;timestamp_utc&quot;: &quot;20261205T120020966613Z&quot;,
+  &quot;after_breakpoint&quot;: &quot;*input_after&quot;,
+  &quot;trial_lengths&quot;: [
+    14,
+    16,
+    1
+  ],
+  &quot;architecture&quot;: &quot;both&quot;,
+  &quot;architectures&quot;: [
+    &quot;i386&quot;,
+    &quot;x86_64&quot;
+  ],
+  &quot;input&quot;: &quot;EOF (/dev/null)&quot;
+}</pre></html>
